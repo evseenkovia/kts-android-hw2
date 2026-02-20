@@ -6,10 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,15 +17,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.compose.rememberAsyncImagePainter
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
 import kottieComposition.KottieCompositionSpec
 import kottieComposition.animateKottieCompositionAsState
 import kottieComposition.rememberKottieComposition
 import kts_android_hw2.composeapp.generated.resources.Res
+import kts_android_hw2.composeapp.generated.resources.ic_landscape_2_24dp
 import org.example.project.theme.DarkPurple
+import org.example.project.theme.PrimaryButton
 import org.example.project.theme.LightPurple
+import org.example.project.theme.PrimaryButtonColorsList
+import org.jetbrains.compose.resources.painterResource
 import utils.KottieConstants
 
 @Preview(showBackground = true)
@@ -38,35 +42,22 @@ fun OnboardingScreen(
     modifier: Modifier = Modifier,
     onNavigate: () -> Unit = {}
 ){
-    // Настройки анимации
-    var animation by remember { mutableStateOf("") }
-
-    LaunchedEffect(Unit){
-        animation = Res.readBytes("files/animation.json").decodeToString()
-    }
-
-    val composition = rememberKottieComposition(
-        spec = KottieCompositionSpec.File(animation)
-    )
-
-    val animationState by animateKottieCompositionAsState(
-        composition = composition,
-        iterations = KottieConstants.IterateForever
-    )
-
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Анимация через аналог Lottie для KMP
-        KottieAnimation(
+        AsyncImage(
             modifier = Modifier
-                .padding(start = 8.dp, end = 8.dp, top = 128.dp)
                 .fillMaxWidth()
                 .aspectRatio(1f),
-            composition = composition,
-            progress = { animationState.progress }
+            model = ImageRequest.Builder(context = LocalPlatformContext.current)
+                .data("https://avatars.githubusercontent.com/u/90868193?v=1")
+                .memoryCachePolicy(CachePolicy.DISABLED) // Отключаем кэш в памяти
+                .diskCachePolicy(CachePolicy.DISABLED)   // Отключаем кэш на диске
+                .build(),
+            contentDescription = "Onboarding image",
+            error = painterResource(Res.drawable.ic_landscape_2_24dp),
         )
         Text(
             text = "Перейти к авторизации",
@@ -77,46 +68,9 @@ fun OnboardingScreen(
             style = MaterialTheme.typography.bodyMedium
         )
         // Кнопка перехода на экран логина
-        GradientButton(
+        PrimaryButton(
             text = "Войти",
-            textColor = Color.White,
-            colors = listOf(
-                LightPurple,
-                Color.White,
-                DarkPurple,
-                Color.Gray
-            ),
             onClick = { onNavigate() }
-        )
-    }
-
-}
-
-@Composable
-fun GradientButton(
-    text: String,
-    textColor: Color,
-    colors: List<Color>,
-    onClick: () -> Unit
-){
-    Button(
-        modifier = Modifier.width(128.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = colors[0],
-            contentColor = colors[1],
-            disabledContainerColor = colors[2],
-            disabledContentColor = colors[3]
-        ),
-        elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = 10.dp
-        ),
-        onClick = { onClick() },
-
-    ){
-        Text(
-            text = text,
-            color = textColor,
-            fontFamily = FontFamily.SansSerif
         )
     }
 }

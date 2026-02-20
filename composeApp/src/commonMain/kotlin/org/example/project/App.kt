@@ -36,8 +36,10 @@ fun App(
                     )
                 }
 
-                composable<Login>{
-                    LoginScreen()
+                composable<Login>{ backstackEntry ->
+                    LoginScreen(
+                        onBack = { navController.popBackStack() }
+                    )
                 }
             }
         }
