@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,9 +65,25 @@ fun LoginScreen(
     onBack: () -> Unit
 ) {
     val primaryColor = LightPurple
-    var email by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable { mutableStateOf("") }
     val scrollState = rememberScrollState()
+    // email + проверка
+    var email by rememberSaveable { mutableStateOf("") }
+    val emailHasErrors by derivedStateOf {
+        if (email.isNotEmpty()) {
+            !isValidEmail(email)
+        } else {
+            false
+        }
+    }
+    // пароль + проверка
+    var password by rememberSaveable { mutableStateOf("") }
+    val passwordHasErrors by derivedStateOf {
+        if (password.isNotEmpty()) {
+            !isValidPassword(password)
+        } else {
+            false
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -119,12 +136,22 @@ fun LoginScreen(
             onValueChange = { email = it },
             modifier = Modifier.fillMaxWidth(),
             label = { Text("Email") },
+            placeholder = { Text("example@mail.com") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Next
             ),
-            isError = false,
+            isError = emailHasErrors,
+            supportingText = {
+                if (emailHasErrors) {
+                    Text(
+                        text = "*Введите корректный email",
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            },
             trailingIcon = {
                 Icon(
                     painterResource(Res.drawable.ic_mail_24dp),
@@ -152,7 +179,16 @@ fun LoginScreen(
                 keyboardType = KeyboardType.Password,
                 imeAction = ImeAction.Next
             ),
-            isError = false,
+            isError = passwordHasErrors,
+            supportingText = {
+                if (passwordHasErrors) {
+                    Text(
+                        text = "*Формат пароля: мин. 8 символов, 1 цифра и буква",
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            },
             visualTransformation = if (passwordVisible) VisualTransformation.None
             else PasswordVisualTransformation(),
             trailingIcon = {
