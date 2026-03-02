@@ -30,9 +30,7 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
-            implementation("io.coil-kt.coil3:coil-compose:3.3.0")
             implementation("io.coil-kt.coil3:coil-network-okhttp:3.3.0")
-            implementation("io.github.ismai117:kottie:2.2.0") // Compottie Animation
             implementation("androidx.compose.material:material:1.10.3")
         }
         commonMain.dependencies {
@@ -46,6 +44,9 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.navigation.compose)
             implementation(libs.kotlinx.serialization.json)
+            implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+            implementation("io.github.ismai117:kottie:2.2.0") // Kottie Animation
+            implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

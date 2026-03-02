@@ -16,7 +16,8 @@ fun PrimaryButton(
     text: String,
     textColor: Color = TextColor,
     colors: List<Color> = PrimaryButtonColorsList,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    enabled: Boolean = true
 ){
     Button(
         modifier = modifier.width(128.dp),

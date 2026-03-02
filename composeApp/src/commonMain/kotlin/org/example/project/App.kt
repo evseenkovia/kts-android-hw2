@@ -11,6 +11,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import org.example.project.login.ui.LoginScreen
+import org.example.project.main.MainScreen
+import org.example.project.navigation.Login
+import org.example.project.navigation.Main
+import org.example.project.navigation.Onboarding
+import org.example.project.onboarding.OnboardingScreen
 
 @Composable
 @Preview
@@ -32,14 +38,26 @@ fun App(
             ){
                 composable<Onboarding>{
                     OnboardingScreen(
-                        onNavigate = { navController.navigate(Login) }
+                        onNavigate = {
+                            navController.navigate(Login){
+                                popUpTo(Onboarding) { inclusive = true }
+                            }
+                        }
                     )
                 }
 
                 composable<Login>{ backstackEntry ->
                     LoginScreen(
-                        onBack = { navController.popBackStack() }
+                        onLoginSuccess = {
+                            navController.navigate(Main){
+                                popUpTo(Login) { inclusive = true } // Запрет на возврат
+                            }
+                        }
                     )
+                }
+
+                composable<Main> {
+                    MainScreen()
                 }
             }
         }
