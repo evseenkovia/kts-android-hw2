@@ -12,7 +12,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import org.example.project.login.ui.LoginScreen
-import org.example.project.main.MainScreen
+import org.example.project.githubexplorer.ui.MainScreen
 import org.example.project.navigation.Login
 import org.example.project.navigation.Main
 import org.example.project.navigation.Onboarding
@@ -24,10 +24,7 @@ fun App(
     navController: NavHostController = rememberNavController()
 ) {
     MaterialTheme {
-        Scaffold(
-
-        ) { innerPadding ->
-
+        Scaffold { innerPadding ->
             NavHost(
                 navController = navController,
                 startDestination = Onboarding,

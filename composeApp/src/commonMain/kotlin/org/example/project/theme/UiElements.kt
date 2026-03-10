@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun PrimaryButton(
-    modifier: Modifier = Modifier,
     text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     textColor: Color = TextColor,
     colors: List<Color> = PrimaryButtonColorsList,
-    onClick: () -> Unit,
     enabled: Boolean = true
 ){
     Button(
@@ -25,11 +25,8 @@ fun PrimaryButton(
             containerColor = colors[0],
             contentColor = colors[1],
             disabledContainerColor = colors[2],
-            disabledContentColor = colors[3]
-        ),
-        elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = 10.dp
-        ),
+            disabledContentColor = colors[3]),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 10.dp),
         onClick = { onClick() },
 
         ){

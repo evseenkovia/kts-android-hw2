@@ -1,6 +1,5 @@
 package org.example.project.login.ui
 
-import KottieAnimation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +25,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,11 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
-import coil3.request.CachePolicy
 import coil3.request.ImageRequest
-import kottieComposition.KottieCompositionSpec
-import kottieComposition.animateKottieCompositionAsState
-import kottieComposition.rememberKottieComposition
 import kts_android_hw2.composeapp.generated.resources.Res
 import kts_android_hw2.composeapp.generated.resources.ic_landscape_2_24dp
 import kts_android_hw2.composeapp.generated.resources.ic_mail_24dp
@@ -55,7 +49,6 @@ import kts_android_hw2.composeapp.generated.resources.ic_visibility_off_24dp
 import org.example.project.theme.LightPurple
 import org.example.project.theme.PrimaryButton
 import org.jetbrains.compose.resources.painterResource
-import utils.KottieConstants
 
 @Preview(showBackground = true)
 @Composable
@@ -191,11 +184,11 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         PrimaryButton(
+            text = "Войти",
+            onClick = { viewModel.onLoginClick() },
             modifier = Modifier
                 .align(Alignment.CenterHorizontally),
-            text = "Войти",
-            enabled = state.isLoginButtonActive,
-            onClick = { viewModel.onLoginClick() }
+            enabled = state.isLoginButtonActive
         )
 
         TextButton(

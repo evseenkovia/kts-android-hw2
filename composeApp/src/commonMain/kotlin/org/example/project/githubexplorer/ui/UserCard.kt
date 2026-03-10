@@ -1,4 +1,4 @@
-package org.example.project.main
+package org.example.project.githubexplorer.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -28,11 +28,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import org.example.project.githubexplorer.domain.model.GitHubUserModel
 
 
 @Composable
 fun UserCard(
-    user: GitHubUser,
+    user: GitHubUserModel,
     onClick: () -> Unit
 ) {
     Card(
